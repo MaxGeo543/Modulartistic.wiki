@@ -1,5 +1,3 @@
-# Modulartistic Documentation
-## Usage
 * `Modulartistic.exe <generationData.json>`
 where generationData.json is a .json file containing the information about the images/animations you want to create will create all such images/animations defined in it. How and what to write in such a .json file will be explained in next section. 
 
