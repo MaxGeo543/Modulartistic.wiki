@@ -25,16 +25,17 @@ GenerationData used to generate images and animations is stored in .json files. 
   LastObject
 ]
 ```
-where the objects areeither of type GenerationArgs, State, StateSequence or StateTimeline. Snippets for each of these will be shown in the following chapters or can be found in the repository. 
+where the objects are either of type GenerationArgs, State, StateSequence or StateTimeline. Snippets for each of these will be shown in the following chapters or can be found in the repository. 
+
+I intend to make a user interface for it to replace all the json editing eventually but it's not a priority right now since
+1. I have little experience with GUI programming and
+2. It already _does_ work (it's just complex...)
 
 ## 2.1 GenerationArgs json snippet
 ```
   {
     "Function": "x*y",
-    "Size": [
-      500,
-      500
-    ],
+    "Size": [ 500, 500 ],
     "Framerate": 12,
     "AddOns": []
   }
@@ -55,32 +56,65 @@ where the objects areeither of type GenerationArgs, State, StateSequence or Stat
     "ColorSaturation": 1,
     "ColorValue": 1,
     "ColorAlpha": 1,
-    "InvalidColor": [
-      0,
-      0,
-      0,
-      0
-    ],
-    "ColorFactors": [
-      1,
-      1,
-      1
-    ],
-    "Parameters": [
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0,
-      0
+    "InvalidColor": [ 0, 0, 0, 0 ],
+    "ColorFactors": [ 1, 1, 1 ],
+    "Parameters": [ 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 ]
+  }
+```
+
+## 2.3 Scene & StateSequence json snippets
+### 2.3.1 Scene json snippet
+Replace \<State\> with an actual State json
+```
+      {
+        "State": <State>,
+        "Length": 3,
+        "EasingType": "Linear"
+      }
+```
+
+### 2.3.2 StateSequence json snippet
+Replace \<FirstScene\>, ..., \<LastScene\> with actual scene jsons (how many you want)
+```
+  {
+    "Name": "StateSequence",
+    "Scenes": [ <FirstScene>, ..., <LastScene> ]
+  }
+```
+
+## 2.4 StateEvent & StateTimeline json snippets
+### 2.4.1 StateEvent json snippet
+Replace \<State1\> and \<State2\> with actual State jsons. (**Without Name Property!!** Not all properties have to be defined either since the States here define a change. For properties without values there will simply be no change.)
+```
+      {
+        "StartTime": 0,
+        "Length": 0,
+        "AttackTime": 0,
+        "AttackEasingType": "Linear",
+        "DecayTime": 0,
+        "DecayEasingType": "Linear",
+        "ReleaseTime": 0,
+        "ReleaseEasingType": "Linear",
+        "PeakValues": <State1>,
+        "SustainValues": <State2>
+      }
+```
+
+### 2.4.2 StateTimeline json snippet
+Replace \<FirstStateEvent\>, ..., \<LastStateEvent\> with actual StateEvent jsons (how many you want)
+
+and replace \<BaseState\> with an actual state json. 
+```
+  {
+    "Name": "StateTimeline",
+    "Length": 5000,
+    "Base": <BaseState>,
+    "Events": [
+      <FirstStateEvent>,
+      ...,
+      <LastStateEvent>
     ]
   }
 ```
 
-## 2.3 StateSequence json snippet
-## 2.4 StateTimeline json snippet
 ## Examples
