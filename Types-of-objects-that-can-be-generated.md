@@ -29,7 +29,7 @@ Note: _The image dimensions and equation are not properties of a State Object si
 
 Note: _X0 and Y0 are realized by adding the values to the original x and y values of the pixel. That happens **after** multiplying them by the zoom values. Therefore the Point (X0,Y0) will always be in the middle of the picture regardless of the zoom values._
 
-Note2: _The values on the y-axis increase going down and increase going up! That can be swapped by setting YZoom=-1 (or any negative value)._
+Note2: _The values on the y-axis increase going down and decrease going up! That can be swapped by setting YZoom=-1 (or any negative value)._
 
 ## 1.3. Color Properties
 * **ColorMinimum** - This is the hue pixels with result of 0 will have
