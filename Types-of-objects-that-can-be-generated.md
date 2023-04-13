@@ -1,8 +1,14 @@
-In order to understand how to generate images and animations with modulartistic it is helpful (but not mandatory) to understand the underlying types of objects. The following chapters will describe them and their properties - without getting too technical or explaining how exactly they are generated. 
+In order to understand how to generate images and animations with modulartistic it is helpful (but not mandatory) to understand the underlying types of objects. The following chapters will describe them and their properties - without getting too technical or explaining how exactly they are generated but some basics will be explained. 
 
 # 1. State
-The State Object is the foundation. Most other things are based on this. 
-A State Object has following properties: 
+The State Object is the foundation. Most other things are based on this.  
+When an image with dimensions 500x500 is generated for a function, let's say "x*y", the following happens: 
+* Every pixel will be treated as a point (x, y) and the equation will be calculated for each point. 
+* The result is then taken modulo to bring the values in a finite range. 
+* These values are then mapped to values between 0 and 360 in degrees representing the position on a color circle which decides how that pixel is colored. 
+
+To customize this process/algorithm a State Object has some properties explained in the rest of this chapter. 
+Note: _The image dimensions and equation are not properties of a State Object since they are used for other Types as well. You will learn more about that in Chapter 2. GenerationArgs._
 
 ## 1.1. Mod Properties
 * **Mod** - defines, by which number the result of the equation will be taken modulo. e.g. if Mod=100 and the equation is "x\*y" the result for every pixel is "(x\*y) mod 100"
