@@ -7,6 +7,8 @@ When an image with dimensions 500x500 is generated for a function, let's say "x*
 * The result is then taken modulo to bring the values in a finite range. 
 * These values are then mapped to values between 0 and 360 in degrees representing the position on a color circle which decides how that pixel is colored. 
 
+For a maybe(!) somewhat simpler explanation see [this post](http://www.mathrecreation.com/2009/06/multiplication-table-rainbows.html) and its [follow up](https://www.mathrecreation.com/2014/09/modular-tables.html) on mathrecreation.com which explores the same idea with a very similar algorithm. 
+
 To customize this process/algorithm a State Object has some properties explained in the rest of this chapter. 
 Note: _The image dimensions and equation are not properties of a State Object since they are used for other Types as well. You will learn more about that in Chapter 2. GenerationArgs._
 
@@ -32,7 +34,7 @@ Note2: _The values on the y-axis increase going down and increase going up! That
 ## 1.3. Color Properties
 * **ColorMinimum** - This is the hue pixels with result of 0 will have
 * **ColorSaturation** - This is the Saturation **all** pixels will have
-* **ColorValue** - This is the Value **all** picels will have
+* **ColorValue** - This is the Value **all** pixels will have
 * **ColorAlpha** - This is the Alpha (Transparency) **all** pixels will have
 * **InvalidColor** - This is the Color in ARGB format that pixels rendered as "invalid" will have
 * **ColorFactors** - Factors for red, green and blue in RGB format. When assigning the colors to pixels, the red, green and blue values will be multiplied with the corresponding factor. (Can be used to filter one of the primary colors for example)
@@ -41,7 +43,16 @@ Note2: _The values on the y-axis increase going down and increase going up! That
 * **Parameters** - Parameters for calculating the result of the equation. Can be up to 10 Parameters. In the equation they are used as i0 through i9 (or alternatively i for i0 and j for i1)
 * **Name** - This one is pretty self explanatory: it's the name of the state (and also the name of the generated image)
 
-# GenerationArgs
+# 2. GenerationArgs
+Since some Data like image/animation width and height, for animations the framerate and also (and most importantly) the equations are used for multiple Objects that can be turned into images/animations, those values are collected in an extra Object called GenerationArgs (short for GenerationArguments). 
+
+* **Size** - This is the size (in form of [width, height]) of the images/animations that are created. I recommend 500x500 if you don't have anything specific in mind
+* **Framerate** - For animations this determines how many frames per second it should have. Since Animations currently take a little I recommend only using 12 for this except you have a little time...
+* **Function** - This is the Function the algorithm uses for calculations. (Don't be confused by the name, I use Function and Equation interchangeably in this context even though both isn't quite correct, The official name is **_Function_** though)
+  * You can use different variables, operators, constants, and functions for this. Those are defined in the Usage Page!
+
+There is one more thing that GenerationArgs can contain. That is "AddOns". This is a bit more advanced topic and will also be explained in the Usage Page. Just roughly though: AddOns are .dll files (basically code) that modulartistic can load to use Functions that are not defined by default. 
+
 # StateSequence
 # StateTimeline
 # StateTimelineTemplate
