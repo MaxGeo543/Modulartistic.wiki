@@ -53,7 +53,23 @@ Since some Data like image/animation width and height, for animations the framer
 
 There is one more thing that GenerationArgs can contain. That is "AddOns". This is a bit more advanced topic and will also be explained in the Usage Page. Just roughly though: AddOns are .dll files (basically code) that modulartistic can load to use Functions that are not defined by default. 
 
-# StateSequence
-# StateTimeline
-# StateTimelineTemplate
-# GenerationData
+# 3. StateSequence
+# 4. StateTimeline
+
+# 5. GenerationData
+GenerationData is what is actually used to generate images. It is a collection of GenerationArgs, State, StateSequence and StateTimeline Objects. When an image is created using GenerationData it goes though that collection in order and creates an image/animation for the current Object using the last GenerationArgs. 
+
+For example if GenerationData is a Collection of the following: GenerationArgs1, State1, StateSequence1, GenerationArgs2, State2
+
+It will: 
+* update Current GenerationArgs to GenerationArgs1
+* create State1 with GenerationArgs1
+* create StateSequence1 with GenerationArgs1
+* update Current GenerationArgs to GenerationArgs2
+* create State2 with GenerationArgs2
+
+Note: _If the first object in the collection is not a GenerationArgs object it will use a default instead (Width=500, Height=500, Framerate=12, Function="x*y")._
+
+GenerationData is written in a .json file. The structure is explained in the Usage Page. 
+
+# 6. StateTimelineTemplate
